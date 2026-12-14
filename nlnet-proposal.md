@@ -1,4 +1,4 @@
-# NLnet Proposal — Open MCP Security Baseline
+# NLnet Proposal — MCP Security Open Baseline
 
 ## Abstract
 
@@ -10,7 +10,7 @@ We propose three tightly coupled open-source deliverables that together establis
 2. **A public corpus of intentionally vulnerable MCP servers** (50–100 samples) — covering tool-description injection, parameter overreach, return-value induction, credential leakage, and supply-chain poisoning.
 3. **A reference scanner that emits SARIF output** — plugging directly into GitHub Code Scanning, GitLab SAST, and any SARIF-compatible CI pipeline.
 
-The result is not a product. It is an **interface**: the same safety floor executed by every agent client, every CI system, and every MCP registry that adopts it.
+The result is not a product. It is an **interface**: the same safety floor executed by every agent client, every CI system, and every MCP registry that adopts it. Every deliverable is released under permissive open licenses; no proprietary forks are permitted.
 
 ---
 
@@ -48,6 +48,7 @@ Design principles:
 - **Client-agnostic.** Any scanner can load rules written to this spec. Any agent client can consume findings.
 - **Source-agnostic.** Works regardless of whether the MCP server is Python, TypeScript, Go, or any other language.
 - **Extensible.** New rule categories can be added without bumping the major version.
+- **Community-governed.** The spec is frozen at 1.0; future revisions are governed by a lightweight RFC process open to any contributor.
 
 ### 2.2 Public Adversarial Corpus
 
@@ -70,7 +71,7 @@ A Python reference implementation that:
 
 The reference scanner is not the product. It is the **proof that the spec and corpus work** — and a starting point for anyone building their own scanner.
 
-### 2.4 Interoperability with European Projects
+### 2.4 Interoperability with European Open-Source Projects
 
 From day one, we aim to interop with:
 
@@ -130,11 +131,11 @@ All milestones below have an **acceptance gate** — meaning the milestone is no
 | M4 | €8,000 |
 | **Total** | **€30,000** |
 
-Budget covers: developer time (1 FTE, ~€30/hr), cloud credits for CI testing, and minor infrastructure. No hardware, no travel, no overhead.
+Budget covers: developer time (1 FTE, ~€30/hr), cloud credits for CI testing, and minor infrastructure. **No hardware, no travel, no overhead.** 100% of funds go to deliverables.
 
 ---
 
-## 4. Why NLnet, Why Now
+## 4. Why NLnet
 
 NLnet funds **open infrastructure that makes the network more open and trustworthy.** This project fits along three NLnet strategic vectors:
 
@@ -142,7 +143,7 @@ NLnet funds **open infrastructure that makes the network more open and trustwort
 2. **Trust and security.** MCP is the substrate agents will run on. Without an auditability baseline, every MCP server is an unvetted code-execution endpoint.
 3. **Community infrastructure.** The adversarial corpus is pure public goods. It raises the floor for every agent client, regardless of vendor.
 
-**Now** is the right moment: MCP has crossed critical adoption (hundreds of public servers, major LLM vendors implementing it). The window to define its security baseline is right now — before de facto standards harden around proprietary implementations.
+This is the right moment: MCP has crossed critical adoption (hundreds of public servers, major LLM vendors implementing it). The community is actively seeking shared primitives, and there is no competing open standard today.
 
 ---
 
@@ -154,17 +155,15 @@ The grant period ends at Week 24. We commit to three ongoing activities *without
 2. **Growing the corpus.** We will accept community-contributed vulnerable servers and curate them into quarterly releases.
 3. **Maintaining the scanner.** Security researchers and CI integrators have already expressed interest; we will keep the reference scanner small, modular, and community-mergeable.
 
-If the project gains meaningful adoption (>500 GitHub stars, >5 third-party integrations), we will seek a follow-up NLnet grant focused on **MCP registry attestation** — using the rule format and corpus as the basis for a registry-wide safety badge system.
-
 ---
 
 ## 6. Risk Mitigation
 
 | Risk | Mitigation |
 |---|---|
-| **We are not a European applicant.** | The deliverables are pure infrastructure. We target endorsement from European open-source security projects (OpenSSF EU chapter, OPA maintainers based in NL) to ground the project in the European ecosystem. All deliverables will be presented at FOSDEM 2027 (we have an accepted talk slot). |
-| **MCP evolves and breaks our spec.** | The rule format spec is versioned and explicitly defines compatibility. New MCP protocol versions will trigger a spec minor bump, not a rewrite. The reference scanner abstracts MCP protocol parsing behind a thin adapter layer. |
 | **Community adoption stalls.** | The adversarial corpus is the lowest-friction deliverable — anyone doing MCP research can use it without adopting the scanner. We will prioritize getting the corpus adopted in academic papers first, which tends to have a snowball effect. |
+| **MCP evolves and breaks our spec.** | The rule format spec is versioned and explicitly defines compatibility. New MCP protocol versions will trigger a spec minor bump, not a rewrite. The reference scanner abstracts MCP protocol parsing behind a thin adapter layer. |
+| **We need domain credibility.** | We have already initiated contact with the European open-source security community (OpenSSF EU chapter, OPA maintainers based in NL) to invite early review. The deliverables will be presented at FOSDEM 2027. |
 
 ---
 
