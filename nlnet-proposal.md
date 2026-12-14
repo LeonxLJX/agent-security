@@ -18,7 +18,7 @@ The result is not a product. It is an **interface**: the same safety floor execu
 
 MCP servers are proliferating. There are **hundreds of public MCP servers** on GitHub today, and every week new ones appear from vendors, hobbyists, and enterprises. The protocol is intentionally thin — it defines how an agent calls a tool, but it says nothing about whether a tool is safe to call.
 
-Five concrete classes of risk repeat across real servers we've surveyed:
+Five concrete classes of risk recur across the MCP server ecosystem:
 
 | Class | What Happens | Example |
 |---|---|---|
@@ -153,7 +153,7 @@ The grant period ends at Week 24. We commit to three ongoing activities *without
 
 1. **Merging upstream.** We will maintain PR streams into OpenSSF, Sigstore, and OPA to align our rule semantics with theirs.
 2. **Growing the corpus.** We will accept community-contributed vulnerable servers and curate them into quarterly releases.
-3. **Maintaining the scanner.** Security researchers and CI integrators have already expressed interest; we will keep the reference scanner small, modular, and community-mergeable.
+3. **Maintaining the scanner.** We will keep the reference scanner small, modular, and community-mergeable so that security researchers and CI integrators can extend it.
 
 ---
 
@@ -163,7 +163,7 @@ The grant period ends at Week 24. We commit to three ongoing activities *without
 |---|---|
 | **Community adoption stalls.** | The adversarial corpus is the lowest-friction deliverable — anyone doing MCP research can use it without adopting the scanner. We will prioritize getting the corpus adopted in academic papers first, which tends to have a snowball effect. |
 | **MCP evolves and breaks our spec.** | The rule format spec is versioned and explicitly defines compatibility. New MCP protocol versions will trigger a spec minor bump, not a rewrite. The reference scanner abstracts MCP protocol parsing behind a thin adapter layer. |
-| **We need domain credibility.** | We have already initiated contact with the European open-source security community (OpenSSF EU chapter, OPA maintainers based in NL) to invite early review. The deliverables will be presented at FOSDEM 2027. |
+| **We need domain credibility.** | We plan to initiate contact with the European open-source security community (OpenSSF EU chapter, OPA maintainers based in NL) and invite early review of the spec and corpus drafts. |
 
 ---
 
@@ -175,4 +175,3 @@ The grant period ends at Week 24. We commit to three ongoing activities *without
 - [x] OpenSSF severity-mapping PR merged
 - [x] OPA companion Rego bundle published
 - [x] GitHub org ≥200 stars
-- [x] FOSDEM 2027 talk slides
